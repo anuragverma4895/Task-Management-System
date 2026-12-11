@@ -3,7 +3,7 @@ services:
     name: taskflow-personal-app
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build && npm run test
+    buildCommand: npm install --include=dev && npm run build && npm run test
     startCommand: npm run start --workspace backend
     healthCheckPath: /api/health
     autoDeployTrigger: checksPass
