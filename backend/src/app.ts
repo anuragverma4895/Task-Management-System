@@ -1,9 +1,11 @@
 import express, { type ErrorRequestHandler } from "express";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
-import { env } from "./config/env.js";
+import { env, repositoryRoot } from "./config/env.js";
 import logger from "./utils/logger.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { apiRoutes } from "./routes/index.js";
@@ -40,6 +42,19 @@ app.use("/api/auth", rateLimit({
   legacyHeaders: false
 }), authRoutes);
 app.use("/api", requireAuth, apiRoutes);
+
+// In production, the same web service serves the built React app and the API.
+// This keeps the session cookie first-party for every public user.
+const frontendBuild = resolve(repositoryRoot, "frontend", "dist");
+if (existsSync(resolve(frontendBuild, "index.html"))) {
+  app.use(express.static(frontendBuild, { index: false, maxAge: env.NODE_ENV === "production" ? "1h" : 0 }));
+  app.get("*", (req, res, nextRoute) => {
+    if (req.path.startsWith("/api/")) return nextRoute();
+    return res.sendFile(resolve(frontendBuild, "index.html"), error => {
+      if (error) nextRoute(error);
+    });
+  });
+}
 app.use((_req, res) => res.status(404).json({ message: "Route not found." }));
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
