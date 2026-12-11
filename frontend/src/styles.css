@@ -11,3 +11,109 @@
 .task-title-edit{border:0;background:transparent;padding:0;text-align:left;color:var(--ink);font:inherit;font-size:12px;font-weight:900;line-height:1.4}.task-title-edit:hover{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
 
 .calendar-panel,.activity-panel{min-height:310px}.calendar-agenda,.activity-list{display:grid;gap:18px;margin-top:22px}.calendar-group{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}.calendar-date{display:flex;align-items:center;gap:9px;padding:13px 15px;background:#fafaff;border-bottom:1px solid var(--line);color:#6f61c7}.calendar-date strong{color:var(--ink);font-size:12px;font-weight:900}.calendar-date span{margin-left:auto;color:var(--muted);font-size:10px;font-weight:800}.calendar-entry{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}.calendar-entry:last-child{border-bottom:0}.calendar-entry-status{color:#8c83d7;display:grid;place-items:center}.calendar-entry-status.done{color:#319c75}.calendar-entry-status.overdue{color:#d65c5c}.calendar-entry-copy{min-width:0;flex:1}.calendar-entry-copy strong{font-size:12px;font-weight:900;color:var(--ink)}.calendar-entry-copy p{margin:4px 0 0;font-size:10px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.calendar-priority{font-size:10px;font-weight:900;color:#6b61bd;background:#f0edff;border-radius:5px;padding:5px 7px;white-space:nowrap}.calendar-overdue{background:#fff0f0;color:#bd4040}.calendar-empty,.activity-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:230px;color:var(--muted);text-align:center;font-size:12px;font-weight:700}.calendar-empty>svg,.activity-empty>svg{color:#8172d8}.calendar-empty strong,.activity-empty strong{font-size:14px;color:var(--ink);font-weight:900}.activity-error{color:#b33a42}.activity-entry{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.activity-entry-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:#f0edff;color:#7160d7}.activity-entry-copy{min-width:0;flex:1}.activity-entry-copy strong{font-size:12px;font-weight:900;color:var(--ink)}.activity-entry-copy p{margin:5px 0;color:#555a68;font-size:12px;font-weight:800;overflow-wrap:anywhere}.activity-entry-copy time{font-size:10px;color:var(--muted);font-weight:700}.task-title-edit{border:0;background:transparent;padding:0;text-align:left;color:var(--ink);font:inherit;font-size:12px;font-weight:900;line-height:1.4}.task-title-edit:hover{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+
+
+/* Readable site-wide typography: Times New Roman throughout TaskFlow. */
+:root{font-family:"Times New Roman",Times,serif;font-size:16px}
+*,*::before,*::after{font-family:"Times New Roman",Times,serif!important}
+body{font-size:16px;line-height:1.45}
+.app-shell{font-size:15px}
+.brand-name{font-size:24px}
+.workspace-copy strong,.profile-copy strong{font-size:14px}
+.workspace-copy small,.profile-copy small{font-size:12px}
+.sidebar-label{font-family:"Times New Roman",Times,serif;font-size:12px;letter-spacing:.7px;font-weight:800}
+.nav-item{font-size:15px;height:42px}
+.nav-count{font-size:12px}
+.project-link{font-size:14px;height:39px}
+.upgrade-card>strong{font-size:14px}
+.upgrade-card p{font-size:13px;line-height:1.55}
+.upgrade-card button{font-size:13px}
+.utility-link{height:39px;font-size:13px}
+.theme-toggle{font-size:12px}
+.profile-avatar{font-size:12px}
+.breadcrumb{font-size:13px}
+.breadcrumb strong{font-size:14px}
+.search-box input{font-size:14px}
+.search-box kbd{font-size:11px}
+.popover-heading{font-size:15px}
+.popover-heading span{font-size:12px}
+.notification-item strong{font-size:13px}
+.notification-item p{font-size:13px}
+.notification-item small{font-size:12px}
+.popover-footer,.profile-popover button{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.8px}
+.welcome-row h1{font-size:34px;line-height:1.15}
+.wave{font-size:26px}
+.welcome-subtitle{font-size:15px}
+.button{height:42px;padding:0 16px;font-size:14px}
+.stat-label{font-size:14px}
+.stat-value{font-size:32px}
+.stat-change{font-size:12px}
+.stat-foot{font-size:12px}
+.panel-heading h2{font-size:19px}
+.panel-heading p{font-size:13px;line-height:1.45}
+.ring-label strong{font-size:28px}
+.ring-label span{font-size:13px}
+.focus-legend strong{font-size:14px}
+.focus-legend small{font-size:12px}
+.focus-note p{font-size:13px;line-height:1.55}
+.text-button{font-size:13px}
+.project-icon{font-size:14px}
+.project-progress-title{font-size:14px}
+.project-progress-title span{font-size:13px}
+.project-progress-main small{font-size:12px}
+.count-pill{font-size:12px;padding:4px 8px}
+.button-small{height:36px;padding:0 12px;font-size:13px}
+.task-tab{height:43px;font-size:13px}
+.task-table th{height:43px;font-size:12px}
+.task-table td{height:64px;font-size:13px}
+.task-title-cell strong{font-size:14px;max-width:280px}
+.task-title-cell small{font-size:12px}
+.priority{font-size:12px}
+.status-select{font-size:12px;padding:6px 20px 6px 8px}
+.due-date{font-size:13px}
+.assignee-avatar{font-size:11px}
+.empty-state strong{font-size:15px}
+.empty-state p{font-size:13px}
+.table-footer{height:58px;font-size:13px}
+.page-number{font-size:13px}
+.page-footer{font-size:12px}
+.modal-kicker{font-size:12px;letter-spacing:.7px}
+.modal-header h2{font-size:25px}
+.modal-header p{font-size:14px}
+.form-label{font-size:14px}
+.form-label input,.form-label select{height:44px;font-size:14px}
+.form-label textarea{font-size:14px;line-height:1.5}
+.modal-foot>span{font-size:13px}
+.toast{font-size:13px;line-height:1.4}
+.calendar-date strong{font-size:14px}
+.calendar-date span{font-size:12px}
+.calendar-entry-copy strong{font-size:14px}
+.calendar-entry-copy p{font-size:13px;white-space:normal;line-height:1.4}
+.calendar-priority{font-size:12px}
+.calendar-empty,.activity-empty{font-size:14px}
+.calendar-empty strong,.activity-empty strong{font-size:16px}
+.activity-entry-copy strong{font-size:14px}
+.activity-entry-copy p{font-size:14px}
+.activity-entry-copy time{font-size:12px}
+.task-title-edit{font-size:14px}
+
+@media(max-width:640px){
+  .welcome-row h1{font-size:28px}
+  .welcome-subtitle{font-size:14px}
+  .breadcrumb{font-size:12px}
+  .stat-label{font-size:13px}
+  .stat-value{font-size:28px}
+  .stat-change{font-size:11px}
+  .stat-foot{font-size:11px}
+  .panel-heading h2{font-size:17px}
+  .panel-heading p{font-size:12px}
+  .task-tab{font-size:12px}
+  .task-table th{font-size:11px}
+  .task-table td{font-size:12px}
+  .task-title-cell strong{font-size:13px}
+  .task-title-cell small{font-size:11px}
+  .table-footer{font-size:11px;padding:0 12px}
+  .page-footer{font-size:10px;gap:8px;flex-wrap:wrap}
+  .modal-card{padding:20px}
+}
