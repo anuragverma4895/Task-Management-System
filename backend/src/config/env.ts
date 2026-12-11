@@ -12,7 +12,7 @@ if (rootEnv) dotenv.config({ path: rootEnv, override: false });
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().min(1).max(65535).default(5000),
-  FRONTEND_URL: z.string().url().default("http://localhost:5173"),
+  FRONTEND_URL: z.string().url().default(process.env.RENDER_EXTERNAL_URL ?? "http://localhost:5173"),
   MONGODB_URI: z.string().default("mongodb://127.0.0.1:27017/taskflow"),
   JWT_SECRET: z.string().min(32).default("development_only_replace_this_secret_before_use_123456"),
   JWT_EXPIRES_IN: z.string().default("15m"),
