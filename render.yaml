@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: taskflow-personal-app
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build && npm run test
+    startCommand: npm run start --workspace backend
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        fromService:
+          name: taskflow-personal-app
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MONGODB_URI
+        sync: false
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
