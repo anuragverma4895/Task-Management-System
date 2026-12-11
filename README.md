@@ -24,6 +24,7 @@ This is a working MVP foundation, not a finished collaboration suite. Shared wor
 ├── frontend/       # React application
 ├── backend/        # Express API, authentication, task endpoints and models
 ├── docs/           # Architecture and API notes
+├── render.yaml     # Public single-origin deployment blueprint
 ├── .env.example    # Safe local configuration template
 ├── .env            # Your local secrets/config; never commit this
 └── package.json    # npm workspace commands
@@ -69,8 +70,21 @@ npm run lint
 
 Run build, typecheck and tests before deploying. This repository change has not been executed in your local environment by GitHub's file editor; please run those checks locally and share any error output so it can be fixed.
 
-## Deployment
-Deploy the frontend and backend separately or configure a single host to serve both. Set the backend's `MONGODB_URI`, a strong `COOKIE_SECRET`, `FRONTEND_URL`, and `NODE_ENV=production` in the hosting provider. Set `VITE_API_URL` to the deployed API URL at frontend build time. Use HTTPS and an exact CORS origin. Never upload your local `.env`.
+## Publish TaskFlow for anyone to use
+
+The repository includes a Render Blueprint (`render.yaml`) that deploys the React frontend and Express API together on one HTTPS origin. This is important for the HTTP-only login cookie to remain first-party in the browser.
+
+1. Create a MongoDB Atlas database and a database user. Configure Atlas network access for the deployed service, then copy its connection URI.
+2. In Render, choose **New → Blueprint**, connect this GitHub repository, and select the `main` branch.
+3. During Blueprint setup, provide the `MONGODB_URI` value when prompted. Render generates `COOKIE_SECRET` and `JWT_SECRET` automatically.
+4. Deploy the Blueprint. Render runs the build and API tests, then starts the backend, which also serves the built React website.
+5. Open the public `onrender.com` URL, create a new account, and test task creation, sign-out, and sign-in.
+
+Every person must register with their own email address. Tasks and activity are filtered by the signed-in user's ID in the backend, so accounts do not share personal task lists. Do not give users the MongoDB URI or commit local `.env` values.
+
+The included Blueprint uses Render's free web-service plan. Free services may have slower first responses after idle periods. For a continuously available public service, choose a paid hosting plan and a production-grade database plan.
+
+The website is not publicly live just because the configuration exists in GitHub. It becomes available to other people only after you complete the hosting and MongoDB setup and Render reports a successful deploy.
 
 ## Design
 Light, responsive dashboard; high-contrast bold Times New Roman typography; status and priority indicators; search, filters, CSV export, and an optional dark appearance.
